@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MAZE — Premium Contact Lenses</title>
+    <style>
+        :root {
+            --turq:#76d7df; /* Maze turquoise */
+            --ink:#0f1014;
+            --muted:#536274;
+            --card:#ffffff;
+            --stroke:rgba(15,16,20,.08);
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body {
+            margin:0;
+            font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial;
+            color:var(--ink);
+            overflow-x:hidden;
+        }
+
+        /* floating effect */
+        .panel,.card{
+            transition:transform 2s ease-in-out;
+            animation:floaty 6s ease-in-out infinite;
+        }
+        @keyframes floaty{
+            0%{transform:translateY(0)}
+            50%{transform:translateY(-10px)}
+            100%{transform:translateY(0)}
+        }
+
+        /* shimmer highlight */
+        h1 {
+            position: relative;
+            font-size:clamp(34px,7vw,60px);
+            line-height:1.03;
+            margin:10px 0;
+            overflow:hidden;
+            display:inline-block;
+        }
+        h1::before {
+            content:"";
+            position:absolute;
+            top:0; left:-50%;
+            width:50%; height:100%;
+            background:linear-gradient(120deg,transparent,rgba(255,255,255,0.6),transparent);
+            animation:shine 3s infinite;
+        }
+        @keyframes shine {
+            0% {left:-50%}
+            100% {left:120%}
+        }
+
+        .wrap{position:relative;max-width:1080px;margin:0 auto;padding:30px 20px 90px}
+        header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 14px;border-radius:18px;backdrop-filter:saturate(1.2) blur(6px);background:rgba(255,255,255,.55);border:1px solid var(--stroke)}
+        .brand{display:flex;align-items:center;gap:14px}
+        .brand img {height:70px;}
+        .badge{font-size:12px;font-weight:700;color:#0e3a40;background:rgba(255,255,255,.7);border:1px dashed rgba(15,16,20,.15);padding:8px 12px;border-radius:999px}
+        .cta{display:flex;gap:10px}
+        .btn{border:none;background:var(--ink);color:#fff;padding:10px 14px;border-radius:14px;font-weight:800;cursor:pointer}
+        .ghost{background:transparent;color:var(--ink);border:1px solid rgba(15,16,20,.12)}
+
+        .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center;margin-top:26px}
+        @media(max-width:980px){.hero{grid-template-columns:1fr}}
+        .sub{color:var(--muted);font-size:clamp(15px,2.4vw,18px)}
+
+        .panel{background:rgba(255,255,255,.66);backdrop-filter:blur(6px);border:1px solid var(--stroke);border-radius:22px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.06)}
+        .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+        @media(max-width:720px){.grid{grid-template-columns:1fr}}
+        .card{background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:16px;display:grid;gap:8px}
+        .card h3{margin:4px 0;font-size:18px}
+        .card p{margin:0;color:var(--muted);font-size:14px}
+        .card .icon{font-size:28px}
+
+        section{margin-top:38px}
+        .section-title{font-size:22px;margin:0 0 14px}
+
+        .certs{display:flex;gap:10px;flex-wrap:wrap}
+        .cert{display:flex;align-items:center;gap:8px;border:1px solid var(--stroke);background:#fff;padding:8px 12px;border-radius:12px;font-weight:700}
+
+        footer{margin-top:34px;color:#30414a;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+
+        /* First Collection */
+        .collection {margin-top:40px}
+        .collection-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+        @media(max-width:720px){.collection-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<!-- Waves Background -->
+<div id="vanta-bg" style="position:fixed;inset:0;z-index:-1;"></div>
+
+<div class="wrap">
+    <header>
+        <div class="brand">
+            <img src="mazelogo.svg" alt="Maze Logo">
+            <span class="badge">Soft Hydrophilic Contact Lenses</span>
+        </div>
+        <div class="cta">
+            <a href="https://www.instagram.com/maze.qa" target="_blank" class="btn ghost">@maze.qa</a>
+            <button class="btn">Join Waitlist</button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div>
+            <div class="chip"><strong>PRE-LAUNCH</strong> • limited gift drop</div>
+            <h1>Soft Hydrophilic Contact Lenses</h1>
+            <p class="sub">Ultra-comfortable, clear vision, and safety-first construction. A premium look that feels like nothing on your eyes.</p>
+        </div>
+        <div class="panel">
+            <h3>Technologies we developed to stand out</h3>
+            <div class="grid">
+                <div class="card"><div class="icon">🌞</div><h3>UV Blocking</h3><p>Shields from harmful rays for everyday protection and healthier eyes long-term.</p></div>
+                <div class="card"><div class="icon">💧</div><h3>40% Water Content</h3><p>Locks in hydration for a fresh, all-day comfortable wear.</p></div>
+                <div class="card"><div class="icon">🥪</div><h3>3-Layer Sandwich</h3><p>Pigment is sealed safely, enhancing natural look while protecting your eyes.</p></div>
+                <div class="card"><div class="icon">⚛️</div><h3>Non-Ionic Material</h3><p>Designed to resist protein buildup, ensuring cleaner lenses over time.</p></div>
+                <div class="card"><div class="icon">🔍</div><h3>HD Optics</h3><p>Engineered for sharper, crystal-clear, natural vision.</p></div>
+                <div class="card"><div class="icon">😌</div><h3>Comfort Fit</h3><p>Stable design that moves naturally with your eye for all-day ease.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAZE KIT -->
+    <section>
+        <h2 class="section-title">Maze Kit</h2>
+        <div class="panel">
+            <div class="grid">
+                <div class="card"><h3>What’s inside</h3><p>• Lenses of your choice<br>• Ultrasonic cleaner<br>• Travel case<br>• Surprise gift</p></div>
+                <div class="card"><h3>Why you’ll love it</h3><p>Everything in one chic set – story-ready and safe.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEARING INSTRUCTIONS -->
+    <section>
+        <h2 class="section-title">Wearing Instructions</h2>
+        <div class="panel">
+            <div class="grid">
+                <div class="card"><h3>1. Wash</h3><p>Clean and dry hands.</p></div>
+                <div class="card"><h3>2. Check</h3><p>Lens not inverted.</p></div>
+                <div class="card"><h3>3. Place</h3><p>Hold eyelid, place lens.</p></div>
+                <div class="card"><h3>4. Blink</h3><p>Roll eyes to settle.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FIRST COLLECTION -->
+    <section class="collection">
+        <h2 class="section-title">✨ Elysian Glow — First Collection ✨</h2>
+        <p class="sub">Launching Soon · 3 Signature Lenses</p>
+        <div class="collection-grid">
+            <div class="card"><h3>Lens 1 — Aurora Mist</h3><p>Soft, dreamy blue-grey glow.</p></div>
+            <div class="card"><h3>Lens 2 — Golden Veil</h3><p>Warm hazel-gold elegance.</p></div>
+            <div class="card"><h3>Lens 3 — Velvet Green</h3><p>Lush, deep emerald tones.</p></div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS (LAST) -->
+    <section>
+        <h2 class="section-title">Certifications</h2>
+        <div class="certs">
+            <div class="cert">CE <strong>0197</strong></div>
+            <div class="cert">ISO <strong>13485</strong></div>
+            <div class="cert">TÜV Rheinland — Germany</div>
+            <div class="cert">FDA</div>
+        </div>
+        <p class="sub" style="margin-top:10px">Manufactured in CE (0197) and ISO 13485 certified facilities, TÜV Rheinland (Germany) assessed. FDA listed.</p>
+    </section>
+
+    <footer>
+        <div>Designed in Qatar • Powered by Maze™</div>
+    </footer>
+</div>
+
+<!-- VANTA.js scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.waves.min.js"></script>
+<script>
+    VANTA.WAVES({
+        el: "#vanta-bg",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: 0x76d7df,   // Maze turquoise
+        shininess: 50.00,
+        waveHeight: 20.00,
+        waveSpeed: 1.00,
+        zoom: 1.00
+    })
+</script>
+</body>
+</html>
